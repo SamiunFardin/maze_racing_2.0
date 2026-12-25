@@ -1,0 +1,1281 @@
+/* ==========================================================================
+   Turbo Maze Racer - Main Stylesheet
+   ========================================================================== */
+
+/* Base Reset & Touch Behavior */
+* {
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  touch-action: pan-y;
+  background-color: #0b0f19;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+canvas {
+  display: block;
+  touch-action: none;
+}
+
+#fullMapCanvas {
+  border: 1px solid rgba(104, 169, 247, 0.28);
+  border-radius: 0.75rem;
+}
+
+/* Scrollable Containers & Modals */
+#levels-container,
+#night-levels-container,
+#garage-stats-container,
+#lb-list-container,
+#waiting-players-list,
+#victory-mp-standings,
+[id^="modal-"] {
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Typography & Visual Effects */
+.neon-text {
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.7);
+}
+
+/* Floating Controls & Layout Edit Mode */
+.floating-control {
+  position: absolute;
+  z-index: 30;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.edit-mode-active .floating-control {
+  outline: 2px dashed #f59e0b;
+  outline-offset: 4px;
+  cursor: move;
+}
+
+/* Steering Wheel & Pedals */
+#steering-wheel-container {
+  width: 140px;
+  height: 140px;
+  position: relative;
+  touch-action: none;
+}
+
+#steering-wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #334155 35%, #1e293b 75%, #0f172a 100%);
+  border: 7px solid #3b82f6;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.9), 0 0 18px rgba(59, 130, 246, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.03s linear;
+}
+
+#steering-wheel::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 12px;
+  background: #3b82f6;
+}
+
+#steering-wheel::after {
+  content: '';
+  position: absolute;
+  height: 100%;
+  width: 12px;
+  background: #3b82f6;
+}
+
+.wheel-center {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0284c7;
+  border: 3px solid #38bdf8;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}
+
+.pedal {
+  touch-action: none;
+  transition: transform 0.08s ease-out, filter 0.08s;
+}
+
+.pedal:active,
+.pedal.active {
+  transform: scale(0.92);
+  filter: brightness(1.25);
+}
+
+/* Reference-inspired navy / amber pit-lane visual system */
+:root {
+  --race-void: #070c14;
+  --race-panel: #0c1524;
+  --race-elevated: #132238;
+  --race-blue: #4b91e8;
+  --race-blue-mid: #2b6cb8;
+  --race-amber: #f5b000;
+  --race-amber-bright: #ffca28;
+  --race-text: #f1f6fc;
+  --race-muted: #9bb3d1;
+}
+
+html,
+body {
+  height: 100%;
+  height: 100dvh;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(43, 108, 184, 0.12), transparent 32%),
+    radial-gradient(circle at 85% 80%, rgba(245, 176, 0, 0.07), transparent 28%),
+    var(--race-void);
+  color: var(--race-text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+#game-hud {
+  background: rgba(10, 18, 31, 0.95) !important;
+  border-bottom: 1px solid rgba(59, 125, 209, 0.30) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+  padding-left: calc(1rem + env(safe-area-inset-left, 0));
+  padding-right: calc(1rem + env(safe-area-inset-right, 0));
+  padding-top: calc(0.5rem + env(safe-area-inset-top, 0));
+}
+
+.neon-text {
+  font-style: italic;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #ffe082 42%, #ffca28 65%, #d98e00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 #091322) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+  text-shadow: none;
+}
+
+[id^="modal-"] > div {
+  background:
+    linear-gradient(165deg, rgba(16, 29, 49, 0.98), rgba(8, 15, 26, 0.99)) !important;
+  border: 1px solid rgba(59, 125, 209, 0.34) !important;
+  box-shadow:
+    0 24px 64px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(147, 197, 253, 0.12) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+#modal-auth > div,
+#modal-menu > div,
+#modal-daily-menu > div,
+#modal-mp-size > div,
+#modal-waiting-room > div,
+#modal-profile > div,
+#modal-levels > div,
+#modal-night-levels > div,
+#modal-garage > div,
+#modal-settings > div,
+#modal-leaderboards > div,
+#modal-reward-tiers > div,
+#modal-pause > div,
+#modal-victory > div,
+#modal-adjust-prompt > div,
+#modal-full-map > div {
+  border-radius: 1rem !important;
+}
+
+#modal-menu button,
+#modal-daily-menu button,
+#modal-mp-size button,
+#modal-profile button,
+#modal-pause button,
+#modal-victory button,
+#modal-adjust-prompt button {
+  transition: transform 140ms ease, border-color 140ms ease, filter 140ms ease;
+}
+
+#modal-menu button:active,
+#modal-daily-menu button:active,
+#modal-mp-size button:active,
+#modal-profile button:active,
+#modal-pause button:active,
+#modal-victory button:active,
+#modal-adjust-prompt button:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+#levels-container,
+#night-levels-container,
+#garage-stats-container,
+#lb-list-container,
+#waiting-players-list,
+#victory-mp-standings,
+[id^="modal-"] {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(75, 145, 232, 0.55) rgba(8, 15, 26, 0.9);
+}
+
+#levels-container::-webkit-scrollbar,
+#night-levels-container::-webkit-scrollbar,
+#garage-stats-container::-webkit-scrollbar,
+#lb-list-container::-webkit-scrollbar,
+#victory-mp-standings::-webkit-scrollbar {
+  width: 8px;
+}
+
+#levels-container::-webkit-scrollbar-thumb,
+#night-levels-container::-webkit-scrollbar-thumb,
+#garage-stats-container::-webkit-scrollbar-thumb,
+#lb-list-container::-webkit-scrollbar-thumb,
+#victory-mp-standings::-webkit-scrollbar-thumb {
+  background: rgba(75, 145, 232, 0.55);
+  border-radius: 999px;
+}
+
+#steering-wheel {
+  background: radial-gradient(circle at 35% 30%, #182d4d 38%, #0e1a2e 76%, #070d17 100%);
+  border: 7px solid #264573;
+  box-shadow:
+    inset 0 0 15px rgba(0, 0, 0, 0.9),
+    0 0 18px rgba(75, 145, 232, 0.5);
+}
+
+#steering-wheel::before,
+#steering-wheel::after {
+  background: #264573;
+}
+
+.wheel-center {
+  background: #1b4d8f;
+  border: 3px solid #68a9f7;
+  box-shadow: 0 0 10px rgba(104, 169, 247, 0.8);
+}
+
+input[type="range"] {
+  accent-color: var(--race-amber);
+}
+
+input:focus-visible,
+button:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--race-amber-bright);
+  outline-offset: 2px;
+}
+
+/* Finish the pit-lane theme across the entry flow, HUD, and game panels. */
+body {
+  background-color: var(--race-void);
+  background-image:
+    radial-gradient(ellipse at 18% 22%, rgba(43, 108, 184, 0.18), transparent 38%),
+    radial-gradient(ellipse at 82% 78%, rgba(245, 176, 0, 0.08), transparent 30%),
+    linear-gradient(rgba(75, 145, 232, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 145, 232, 0.035) 1px, transparent 1px);
+  background-size: auto, auto, 42px 42px, 42px 42px;
+}
+
+[id^="modal-"] {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(43, 108, 184, 0.13), transparent 54%),
+    rgba(4, 8, 15, 0.88) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+#modal-auth,
+#modal-menu,
+#modal-daily-menu,
+#modal-mp-size,
+#modal-waiting-room,
+#modal-profile,
+#modal-levels,
+#modal-night-levels,
+#modal-garage,
+#modal-settings,
+#modal-leaderboards,
+#modal-reward-tiers {
+  background:
+    radial-gradient(ellipse at 50% 12%, rgba(43, 108, 184, 0.16), transparent 54%),
+    rgba(4, 8, 15, 0.55) !important;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+[id^="modal-"] > div {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(59, 125, 209, 0.13), transparent 42%),
+    linear-gradient(155deg, rgba(16, 29, 49, 0.99), rgba(7, 13, 23, 0.99)) !important;
+  border-color: rgba(75, 145, 232, 0.34) !important;
+  border-top-color: rgba(255, 202, 40, 0.62) !important;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.76),
+    0 0 28px rgba(43, 108, 184, 0.10),
+    inset 0 1px 0 rgba(219, 234, 254, 0.10) !important;
+}
+
+#modal-auth > div::before,
+#modal-menu > div::before,
+#modal-daily-menu > div::before,
+#modal-mp-size > div::before,
+#modal-waiting-room > div::before,
+#modal-profile > div::before,
+#modal-levels > div::before,
+#modal-night-levels > div::before,
+#modal-garage > div::before,
+#modal-settings > div::before,
+#modal-leaderboards > div::before,
+#modal-reward-tiers > div::before,
+#modal-pause > div::before,
+#modal-victory > div::before,
+#modal-adjust-prompt > div::before,
+#modal-full-map > div::before {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  content: '';
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 202, 40, 0.85), rgba(104, 169, 247, 0.72), transparent);
+  box-shadow: 0 0 12px rgba(255, 202, 40, 0.32);
+}
+
+#modal-auth,
+#modal-menu,
+#modal-daily-menu,
+#modal-mp-size,
+#modal-waiting-room,
+#modal-profile,
+#modal-levels,
+#modal-night-levels,
+#modal-garage,
+#modal-settings,
+#modal-leaderboards,
+#modal-reward-tiers,
+#modal-pause,
+#modal-victory,
+#modal-adjust-prompt,
+#modal-full-map {
+  padding-top: max(1rem, env(safe-area-inset-top, 0px));
+  padding-bottom: max(1rem, env(safe-area-inset-bottom, 0px));
+}
+
+#modal-auth .neon-text {
+  background: linear-gradient(180deg, #fff 0%, #ffe082 42%, #ffca28 68%, #d98e00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 #091322) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+#modal-auth input:not([type="color"]),
+#modal-settings input:not([type="range"]):not([type="color"]),
+#modal-leaderboards select {
+  background-color: rgba(9, 17, 29, 0.92) !important;
+  border-color: rgba(75, 145, 232, 0.30) !important;
+  color: var(--race-text) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#modal-auth input:not([type="color"]):focus,
+#modal-settings input:not([type="range"]):not([type="color"]):focus,
+#modal-leaderboards select:focus {
+  border-color: rgba(255, 202, 40, 0.72) !important;
+  box-shadow: 0 0 0 3px rgba(255, 202, 40, 0.12);
+  outline: none;
+}
+
+#modal-auth #auth-btn-submit {
+  color: #080d16 !important;
+  background: linear-gradient(180deg, #ffca28, #e59a00) !important;
+  border: 1px solid rgba(255, 236, 153, 0.68);
+  box-shadow: 0 7px 20px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.08em;
+}
+
+#modal-auth #auth-btn-submit:hover {
+  background: linear-gradient(180deg, #ffd54f, #f5a600) !important;
+  filter: brightness(1.04);
+}
+
+#modal-auth #tab-login.bg-blue-600,
+#modal-auth #tab-signup.bg-blue-600 {
+  color: #080d16 !important;
+  background: linear-gradient(180deg, #ffca28, #e59a00) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+#modal-auth #tab-login,
+#modal-auth #tab-signup {
+  min-height: 2.75rem;
+  transition: color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+body .neon-text {
+  background: linear-gradient(180deg, #fff 0%, #ffe082 42%, #ffca28 68%, #d98e00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 0 #091322) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.85));
+}
+
+#modal-menu > div {
+  max-height: min(94dvh, 52rem);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(75, 145, 232, 0.55) transparent;
+}
+
+#modal-menu button,
+#modal-daily-menu button,
+#modal-mp-size button,
+#modal-pause button,
+#modal-victory button,
+#modal-adjust-prompt button {
+  min-height: 2.65rem;
+  border: 1px solid rgba(147, 197, 253, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 5px 14px rgba(0, 0, 0, 0.20);
+  transition: transform 150ms ease, filter 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+#modal-menu button:hover,
+#modal-daily-menu button:hover,
+#modal-mp-size button:hover,
+#modal-pause button:hover,
+#modal-victory button:hover,
+#modal-adjust-prompt button:hover {
+  filter: brightness(1.1);
+  border-color: rgba(255, 202, 40, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 7px 18px rgba(0, 0, 0, 0.32);
+}
+
+#modal-menu button.bg-blue-600 {
+  color: #080d16 !important;
+  background: linear-gradient(180deg, #ffca28, #d98e00) !important;
+  border-color: rgba(255, 236, 153, 0.72) !important;
+}
+
+#modal-menu button.bg-purple-600 {
+  background: linear-gradient(180deg, #2b6cb8, #17365f) !important;
+  border-color: rgba(104, 169, 247, 0.48) !important;
+}
+
+#modal-menu button.bg-amber-600 {
+  color: #080d16 !important;
+  background: linear-gradient(180deg, #ffd54f, #e59a00) !important;
+  border-color: rgba(255, 236, 153, 0.72) !important;
+}
+
+#modal-menu button.bg-indigo-600 {
+  background: linear-gradient(180deg, #2b6cb8, #17365f) !important;
+  border-color: rgba(104, 169, 247, 0.48) !important;
+}
+
+#modal-menu button.bg-emerald-600 {
+  background: linear-gradient(180deg, #1d3655, #101c30) !important;
+  border-color: rgba(104, 169, 247, 0.30) !important;
+}
+
+#modal-menu .bg-slate-800,
+#modal-profile .bg-slate-800,
+#modal-daily-menu .bg-slate-800,
+#modal-mp-size .bg-slate-800,
+#modal-waiting-room .bg-slate-800,
+#modal-garage .bg-slate-800,
+#modal-settings .bg-slate-800,
+#modal-leaderboards .bg-slate-800,
+#modal-pause .bg-slate-800,
+#modal-victory .bg-slate-800 {
+  background-color: rgba(10, 20, 35, 0.84) !important;
+  border-color: rgba(75, 145, 232, 0.20) !important;
+}
+
+#game-hud {
+  min-height: calc(3.7rem + env(safe-area-inset-top, 0px));
+}
+
+#hud-timer {
+  letter-spacing: 0.025em;
+  text-shadow: 0 0 16px rgba(255, 202, 40, 0.24);
+  font-variant-numeric: tabular-nums;
+}
+
+#hud-level-title {
+  color: #9bb3d1 !important;
+}
+
+#btn-back-menu,
+#btn-open-settings,
+#btn-pause-game,
+#btn-edit-controls-hud,
+#btn-full-map {
+  min-height: 2.4rem;
+  border: 1px solid rgba(104, 169, 247, 0.26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.24);
+}
+
+#btn-pause-game {
+  color: #080d16 !important;
+  background: linear-gradient(180deg, #ffca28, #d98e00) !important;
+  border-color: rgba(255, 236, 153, 0.72) !important;
+}
+
+#btn-edit-controls-hud {
+  color: #d6e4f5 !important;
+  background: linear-gradient(180deg, #172a47, #0b1526) !important;
+}
+
+#btn-full-map {
+  background: linear-gradient(180deg, #2b6cb8, #17365f) !important;
+}
+
+#ctrl-buttons-wrapper,
+#ctrl-pedals-wrapper {
+  margin-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+#btn-steer-left,
+#btn-steer-right {
+  background: linear-gradient(180deg, rgba(23, 42, 71, 0.96), rgba(9, 17, 30, 0.96)) !important;
+  border-color: rgba(104, 169, 247, 0.60) !important;
+  color: #ffca28 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+#btn-pedal-brake {
+  background: linear-gradient(180deg, #c2414b, #741d2d) !important;
+  border-color: rgba(252, 165, 165, 0.65) !important;
+  box-shadow: 0 8px 22px rgba(88, 18, 30, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+#btn-pedal-gas {
+  background: linear-gradient(180deg, #ffca28, #bd7900) !important;
+  border-color: rgba(255, 236, 153, 0.75) !important;
+  color: #09111d !important;
+  box-shadow: 0 8px 22px rgba(157, 99, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+#ctrl-pedals-wrapper > div:first-child > span {
+  color: #ff8291 !important;
+}
+
+#ctrl-pedals-wrapper > div:last-child > span {
+  color: #ffca28 !important;
+}
+
+#btn-steer-left:active,
+#btn-steer-right:active,
+#btn-pedal-brake:active,
+#btn-pedal-gas:active,
+#btn-steer-left.active,
+#btn-steer-right.active,
+#btn-pedal-brake.active,
+#btn-pedal-gas.active {
+  filter: brightness(1.2);
+  transform: scale(0.94);
+}
+
+#edit-layout-banner {
+  max-width: calc(100vw - 1.5rem);
+  background: linear-gradient(180deg, #ffca28, #e59a00) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42), 0 0 18px rgba(255, 202, 40, 0.18);
+}
+
+@media (max-width: 520px) {
+  #game-hud {
+    padding-left: calc(0.55rem + env(safe-area-inset-left, 0px));
+    padding-right: calc(0.55rem + env(safe-area-inset-right, 0px));
+  }
+
+  #game-hud > div:first-child {
+    min-width: 0;
+    gap: 0.45rem;
+  }
+
+  #game-hud > div:last-child {
+    gap: 0.35rem;
+  }
+
+  #game-hud button {
+    padding-left: 0.55rem;
+    padding-right: 0.55rem;
+  }
+
+  #btn-steer-left,
+  #btn-steer-right {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  #ctrl-pedals-wrapper {
+    gap: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Animated maze backdrop for non-racing screens. */
+#menu-maze-background {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  opacity: 0.78;
+  pointer-events: none;
+}
+
+#splash-screen {
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 30%, rgba(35, 83, 142, 0.22), transparent 48%),
+    linear-gradient(rgba(7, 12, 20, 0.74), rgba(7, 12, 20, 0.91));
+}
+
+#splash-screen::before {
+  position: absolute;
+  inset: -35%;
+  z-index: -1;
+  content: '';
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(75, 145, 232, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(75, 145, 232, 0.07) 1px, transparent 1px);
+  background-size: 44px 44px;
+  transform: perspective(520px) rotateX(58deg) scale(1.4);
+  transform-origin: center 72%;
+  animation: splash-grid-drift 24s linear infinite;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 72%);
+}
+
+.splash-content {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.7rem, 2.2vh, 1.15rem);
+  width: min(100%, 22rem);
+  padding: 1rem 0;
+}
+
+.splash-crest {
+  position: relative;
+  width: clamp(5.5rem, 18vh, 7rem);
+  height: clamp(5.5rem, 18vh, 7rem);
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
+  animation: splash-car-float 3.2s ease-in-out infinite;
+}
+
+.splash-crest svg {
+  width: 100%;
+  height: 100%;
+}
+
+.splash-crest-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, 0.14) 50%, transparent 65%);
+  transform: translateX(-120%);
+  animation: splash-sheen 3.4s ease-in-out infinite;
+}
+
+.splash-brand {
+  display: grid;
+  justify-items: center;
+}
+
+.splash-kicker {
+  color: #68a9f7;
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.28em;
+}
+
+.splash-title {
+  margin: 0.12rem 0 0;
+  color: #ffe082;
+  font-size: clamp(1.8rem, 8vw, 2.35rem);
+  font-style: italic;
+  font-weight: 950;
+  letter-spacing: 0.045em;
+  line-height: 1.05;
+  text-shadow: 0 3px 0 #091322, 0 8px 22px rgba(0, 0, 0, 0.7);
+}
+
+.splash-title-rule {
+  width: 78%;
+  height: 3px;
+  margin-top: 0.45rem;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #68a9f7 25%, #ffca28 50%, #68a9f7 75%, transparent);
+  box-shadow: 0 0 12px rgba(255, 202, 40, 0.34);
+}
+
+.splash-brand p {
+  margin: 0.4rem 0 0;
+  color: #9bb3d1;
+  font-size: 0.74rem;
+  letter-spacing: 0.035em;
+}
+
+.splash-route-card {
+  width: 100%;
+  padding: 0.4rem;
+  border: 1px solid rgba(75, 145, 232, 0.34);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(19, 39, 65, 0.84), rgba(7, 13, 23, 0.9));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.splash-route-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.1rem 0.35rem 0.35rem;
+  color: #9bb3d1;
+  font-size: 0.55rem;
+  font-weight: 850;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.splash-route-heading span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #d6e4f5;
+}
+
+.splash-route-heading i,
+.splash-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffca28;
+  box-shadow: 0 0 9px rgba(255, 202, 40, 0.7);
+  animation: splash-status-pulse 1.2s ease-in-out infinite;
+}
+
+.splash-route-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.splash-route-line {
+  stroke-dasharray: 8 12;
+  animation: splash-route-flow 2.2s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 202, 40, 0.64));
+}
+
+.splash-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #c2d4ea;
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.splash-progress-track {
+  width: min(100%, 17rem);
+  height: 7px;
+  overflow: hidden;
+  padding: 1px;
+  border: 1px solid rgba(75, 145, 232, 0.38);
+  border-radius: 99px;
+  background: #0c1524;
+}
+
+#splash-bar {
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2b6cb8, #68a9f7 45%, #ffca28);
+  box-shadow: 0 0 10px rgba(104, 169, 247, 0.42);
+  animation: splash-progress-sweep 1.6s ease-in-out infinite;
+}
+
+.splash-tip-card {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid rgba(75, 145, 232, 0.2);
+  border-radius: 0.8rem;
+  background: rgba(10, 20, 35, 0.8);
+  text-align: left;
+}
+
+.splash-tip-card > span {
+  color: #ffca28;
+  font-size: 0.6rem;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+}
+
+.splash-tip-card > span i {
+  margin-right: 0.3rem;
+  color: #68a9f7;
+}
+
+.splash-tip-card p {
+  margin: 0.25rem 0 0;
+  color: #d6e4f5;
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+@keyframes splash-grid-drift {
+  to { background-position: 0 88px, 88px 0; }
+}
+
+@keyframes splash-car-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes splash-sheen {
+  0%, 30% { transform: translateX(-120%); }
+  70%, 100% { transform: translateX(120%); }
+}
+
+@keyframes splash-route-flow {
+  to { stroke-dashoffset: -40; }
+}
+
+@keyframes splash-progress-sweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(290%); }
+}
+
+@keyframes splash-status-pulse {
+  50% { opacity: 0.38; transform: scale(0.78); }
+}
+
+/* Retain the blue/amber brand accents on dynamically populated panels too. */
+#modal-menu .text-emerald-400,
+#modal-menu .text-emerald-300,
+#modal-profile .text-emerald-400,
+#modal-profile .text-emerald-300,
+#modal-garage .text-emerald-400,
+#modal-garage .text-emerald-300,
+#modal-leaderboards .text-emerald-400,
+#modal-leaderboards .text-emerald-300,
+#modal-waiting-room .text-emerald-400,
+#modal-waiting-room .text-emerald-300 {
+  color: #68a9f7 !important;
+}
+
+#modal-menu .text-cyan-400,
+#modal-menu .text-sky-400,
+#modal-profile .text-cyan-400,
+#modal-garage .text-cyan-400,
+#modal-leaderboards .text-cyan-400 {
+  color: #ffca28 !important;
+}
+
+[id^="modal-"] .text-emerald-400,
+[id^="modal-"] .text-emerald-300 {
+  color: #68a9f7 !important;
+}
+
+[id^="modal-"] .text-indigo-400,
+[id^="modal-"] .text-purple-400,
+[id^="modal-"] .text-cyan-400,
+[id^="modal-"] .text-sky-400 {
+  color: #68a9f7 !important;
+}
+
+[id^="modal-"] button.bg-purple-600,
+[id^="modal-"] button.bg-indigo-600 {
+  background: linear-gradient(180deg, #2b6cb8, #17365f) !important;
+  border-color: rgba(104, 169, 247, 0.48) !important;
+}
+
+[id^="modal-"] button.bg-emerald-600 {
+  color: #d6e4f5 !important;
+  background: linear-gradient(180deg, #1d3655, #101c30) !important;
+  border-color: rgba(104, 169, 247, 0.3) !important;
+}
+
+[id^="modal-"] button.bg-rose-600 {
+  background: linear-gradient(180deg, #a83246, #651c2b) !important;
+  border-color: rgba(251, 113, 133, 0.42) !important;
+}
+
+#modal-waiting-room #waiting-mode-badge {
+  color: #d6e4f5 !important;
+  background: rgba(23, 42, 71, 0.88) !important;
+  border-color: rgba(104, 169, 247, 0.42) !important;
+}
+
+@media (max-height: 620px) {
+  .splash-content {
+    gap: 0.55rem;
+  }
+
+  .splash-crest {
+    width: 5rem;
+    height: 5rem;
+  }
+
+  .splash-tip-card {
+    padding: 0.5rem 0.65rem;
+  }
+}
+
+@media (max-height: 420px) {
+  .splash-tip-card {
+    display: none;
+  }
+
+  .splash-crest {
+    width: 4.25rem;
+    height: 4.25rem;
+  }
+
+  .splash-route-card svg {
+    max-height: 17vh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash-screen::before,
+  .splash-crest,
+  .splash-crest-sheen,
+  .splash-route-line,
+  .splash-route-car,
+  .splash-route-heading i,
+  .splash-status-dot,
+  #splash-bar {
+    animation: none !important;
+  }
+
+  .splash-crest-sheen {
+    display: none;
+  }
+
+  .splash-route-car {
+    display: none;
+  }
+}
+
+.garage-showcase {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.8rem;
+  border: 1px solid rgba(75, 145, 232, 0.28);
+  border-radius: 1rem;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(245, 176, 0, 0.08), transparent 38%),
+    linear-gradient(150deg, rgba(16, 31, 51, 0.96), rgba(7, 13, 23, 0.98));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+
+.garage-showcase-heading,
+.garage-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.garage-eyebrow {
+  color: #68a9f7;
+  font-size: 0.55rem;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.garage-showcase-heading h3 {
+  margin: 0.12rem 0 0;
+  color: #f1f6fc;
+  font-size: 0.9rem;
+  font-weight: 850;
+}
+
+.garage-cosmetic-badge,
+.garage-value {
+  color: #9bb3d1;
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.garage-cosmetic-badge {
+  padding: 0.28rem 0.45rem;
+  border: 1px solid rgba(104, 169, 247, 0.26);
+  border-radius: 999px;
+  background: rgba(25, 50, 82, 0.45);
+  color: #b7d5f8;
+}
+
+.garage-preview-stage {
+  position: relative;
+  height: 8.5rem;
+  overflow: hidden;
+  border: 1px solid rgba(75, 145, 232, 0.22);
+  border-radius: 0.8rem;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(43, 108, 184, 0.16), transparent 58%),
+    #091321;
+}
+
+.garage-preview-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(104, 169, 247, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(104, 169, 247, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse at center, #000 12%, transparent 85%);
+}
+
+.garage-track-markings {
+  position: absolute;
+  top: 50%;
+  left: 18%;
+  width: 64%;
+  border-top: 1px dashed rgba(104, 169, 247, 0.3);
+  box-shadow: 0 -7px 0 -0.5px rgba(255, 202, 40, 0.12), 0 7px 0 -0.5px rgba(255, 202, 40, 0.12);
+}
+
+#garage-car-preview {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+.garage-preview-caption {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0.4rem;
+  z-index: 2;
+  color: #7893b3;
+  font-size: 0.48rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+.garage-custom-section {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.garage-section-heading {
+  color: #d6e4f5;
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+.garage-section-heading .garage-value {
+  color: #7893b3;
+  font-size: 0.5rem;
+}
+
+.garage-paint-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+}
+
+.garage-paint-swatches {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.garage-paint-swatch {
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 2px solid rgba(241, 246, 252, 0.3);
+  border-radius: 50%;
+  background: var(--swatch-color);
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.garage-paint-swatch:hover {
+  transform: translateY(-2px);
+}
+
+.garage-paint-swatch[aria-pressed="true"] {
+  border-color: #fff1bd;
+  box-shadow: 0 0 0 2px #ffca28, 0 0 14px rgba(255, 202, 40, 0.3);
+}
+
+.garage-custom-paint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgba(104, 169, 247, 0.25);
+  border-radius: 0.55rem;
+  background: rgba(10, 20, 35, 0.8);
+  color: #9bb3d1;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+
+.garage-custom-paint input[type="color"] {
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.35rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.garage-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.garage-choice,
+.garage-livery-choice {
+  min-width: 0;
+  border: 1px solid rgba(75, 145, 232, 0.2);
+  border-radius: 0.65rem;
+  background: rgba(10, 20, 35, 0.76);
+  color: #b7c9df;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, transform 140ms ease;
+}
+
+.garage-choice {
+  display: grid;
+  justify-items: center;
+  gap: 0.12rem;
+  padding: 0.5rem 0.2rem;
+}
+
+.garage-choice > i {
+  color: #68a9f7;
+  font-size: 0.82rem;
+}
+
+.garage-choice > span {
+  color: #e5eef9;
+  font-size: 0.68rem;
+  font-weight: 850;
+}
+
+.garage-choice small {
+  color: #8199b6;
+  font-size: 0.5rem;
+}
+
+.garage-livery-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.garage-livery-choice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.25rem;
+  font-size: 0.55rem;
+  font-weight: 750;
+}
+
+.garage-choice:hover,
+.garage-livery-choice:hover {
+  transform: translateY(-1px);
+  border-color: rgba(104, 169, 247, 0.5);
+}
+
+.garage-choice[aria-pressed="true"],
+.garage-livery-choice[aria-pressed="true"] {
+  border-color: rgba(255, 202, 40, 0.78);
+  background: linear-gradient(155deg, rgba(38, 58, 83, 0.95), rgba(17, 29, 46, 0.96));
+  box-shadow: inset 0 0 0 1px rgba(255, 202, 40, 0.1), 0 0 12px rgba(255, 202, 40, 0.08);
+}
+
+.garage-choice[aria-pressed="true"] > i {
+  color: #ffca28;
+}
+
+.livery-sample {
+  display: inline-block;
+  width: 1.15rem;
+  height: 0.45rem;
+  flex: 0 0 auto;
+  border: 1px solid rgba(241, 246, 252, 0.3);
+  border-radius: 3px;
+  background: #3b82f6;
+}
+
+.livery-dual {
+  background: linear-gradient(90deg, #3b82f6 36%, #ffca28 36% 44%, #3b82f6 44% 56%, #ffca28 56% 64%, #3b82f6 64%);
+}
+
+.livery-rally {
+  background: linear-gradient(90deg, #3b82f6 43%, #ffca28 43% 57%, #3b82f6 57%);
+}
+
+.livery-clean {
+  background: linear-gradient(90deg, #3b82f6, #68a9f7);
+}
+
+@media (max-width: 380px) {
+  .garage-showcase {
+    padding: 0.65rem;
+  }
+
+  .garage-paint-swatches {
+    gap: 0.38rem;
+  }
+
+  .garage-paint-swatch {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Turbo Maze Racer - Ultimate Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-950 text-white flex flex-col h-screen w-screen overflow-hidden">
+
+  <!-- LOADING / BRAND SCREEN -->
+  <div id="splash-screen" class="splash-screen fixed inset-0 z-50 flex flex-col items-center justify-center px-6 text-center transition-opacity duration-700">
+    <div class="splash-content">
+      <div class="splash-crest" aria-hidden="true">
+        <svg viewBox="0 0 120 120" fill="none">
+          <path d="M60 7 103 23v33c0 26-16 46-43 57C33 102 17 82 17 56V23L60 7Z" fill="#0c1524" stroke="url(#crest-ring)" stroke-width="3"/>
+          <path d="M60 16 94 29v27c0 21-12 37-34 47-22-10-34-26-34-47V29l34-13Z" stroke="#315d94" stroke-width="1.5" opacity=".8"/>
+          <path d="M28 38h12V27h11m41 11H80V27H69M28 79h12v11h11m41-11H80v11H69" stroke="#68a9f7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".72"/>
+          <rect x="37" y="35" width="7" height="16" rx="2" fill="#090e17" stroke="#68a9f7" stroke-width="1.2"/>
+          <rect x="76" y="35" width="7" height="16" rx="2" fill="#090e17" stroke="#68a9f7" stroke-width="1.2"/>
+          <rect x="37" y="69" width="7" height="16" rx="2" fill="#090e17" stroke="#68a9f7" stroke-width="1.2"/>
+          <rect x="76" y="69" width="7" height="16" rx="2" fill="#090e17" stroke="#68a9f7" stroke-width="1.2"/>
+          <path d="M48 30c0-7 5-11 12-11s12 4 12 11l4 48c.5 7-4 12-11 12H55c-7 0-11.5-5-11-12l4-48Z" fill="url(#car-body)" stroke="#fff1b8" stroke-width="1.5"/>
+          <path d="M57 21v64m6-64v64" stroke="#10213a" stroke-width="2.6" opacity=".9"/>
+          <path d="M51 46c0-5 4-8 9-8s9 3 9 8l-1 18c-.3 4-3 6-8 6s-7.7-2-8-6l-1-18Z" fill="#10213a" stroke="#68a9f7" stroke-width="1.4"/>
+          <path d="M53 45c2-3 4-4 7-4s5 1 7 4l-1 5H54l-1-5Z" fill="#93c5fd" opacity=".4"/>
+          <path d="M41 83h38v5H41z" fill="#0c1524" stroke="#ffca28" stroke-width="1.5"/>
+          <path d="M49 24l5-2m17 2-5-2" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="crest-ring" x1="15" y1="15" x2="105" y2="105">
+              <stop stop-color="#68a9f7"/><stop offset=".5" stop-color="#ffca28"/><stop offset="1" stop-color="#1e4b85"/>
+            </linearGradient>
+            <linearGradient id="car-body" x1="60" y1="19" x2="60" y2="91">
+              <stop stop-color="#ffe082"/><stop offset=".55" stop-color="#f5b000"/><stop offset="1" stop-color="#b87700"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <span class="splash-crest-sheen"></span>
+      </div>
+      <div class="splash-brand">
+        <span class="splash-kicker">CIRCUIT NAVIGATION</span>
+        <h1 class="splash-title">TURBO MAZE</h1>
+        <span class="splash-title-rule"></span>
+        <p>Precision driving through every turn.</p>
+      </div>
+      <div class="splash-route-card" aria-hidden="true">
+        <div class="splash-route-heading"><span>Route preview</span><span><i></i> SCANNING</span></div>
+        <svg viewBox="0 0 300 92" fill="none">
+          <rect x=".5" y=".5" width="299" height="91" rx="13" fill="url(#route-bg)" stroke="#315d94" stroke-opacity=".55"/>
+          <path d="M17 23h40v17h27V23h45v25h34V23h48v24h34v22h37" stroke="#31557d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+          <path d="M18 72h42V52h54V30h54v29h53V35h61" stroke="#4b91e8" stroke-opacity=".22" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 72h42V52h54V30h54v29h53V35h61" stroke="#172b47" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <path class="splash-route-line" d="M18 72h42V52h54V30h54v29h53V35h61" stroke="#ffca28" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M15 66v13m4-13v13" stroke="#68a9f7" stroke-width="2" stroke-linecap="round"/>
+          <path d="M275 29V16h14l-4 4 4 4h-14Z" fill="#ffca28"/>
+          <circle class="splash-route-car" r="4.5" fill="#ffe082" stroke="#fff3c4" stroke-width="1">
+            <animateMotion dur="6s" repeatCount="indefinite" rotate="auto" path="M18 72h42V52h54V30h54v29h53V35h61"/>
+          </circle>
+          <defs>
+            <linearGradient id="route-bg" x1="150" y1="0" x2="150" y2="92">
+              <stop stop-color="#10213a"/><stop offset="1" stop-color="#091321"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <div class="splash-status"><span class="splash-status-dot"></span><span>Preparing the circuit</span></div>
+      <div class="splash-progress-track" role="progressbar" aria-label="Preparing Turbo Maze Racer" aria-valuetext="Loading">
+        <div id="splash-bar"></div>
+      </div>
+      <div class="splash-tip-card">
+        <span><i class="fa-solid fa-flag-checkered"></i> RACING TIP</span>
+        <p id="splash-tip-text">Upgrade your car from the garage for better performance and higher top speeds!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP HUD HEADER -->
+  <div id="game-hud" class="absolute top-0 left-0 right-0 z-40 flex justify-between items-center px-4 py-2 bg-slate-900/85 backdrop-blur-md border-b border-slate-800 pointer-events-auto hidden">
+    <div class="flex items-center space-x-3">
+      <button id="btn-back-menu" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 flex items-center justify-center">
+        <i class="fa-solid fa-house text-sm"></i>
+      </button>
+      <div>
+        <div id="hud-level-title" class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Level 1</div>
+        <div class="flex items-center space-x-2">
+          <div id="hud-timer" class="text-lg font-mono font-bold text-amber-400">00:00.000</div>
+          <div id="hud-daily-collisions" class="bg-rose-950/90 border border-rose-500/50 text-rose-300 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold hidden">
+            <i class="fa-solid fa-car-burst mr-1"></i><span id="hud-daily-collisions-val">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center space-x-2">
+      <button id="btn-pause-game" class="bg-amber-600 hover:bg-amber-500 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-md flex items-center space-x-1">
+        <i class="fa-solid fa-pause"></i><span>Pause</span>
+      </button>
+      <button id="btn-edit-controls-hud" class="bg-amber-600 hover:bg-amber-500 text-white text-xs px-2.5 py-1.5 rounded-lg font-bold shadow-md flex items-center space-x-1">
+        <i class="fa-solid fa-up-down-left-right"></i><span class="hidden sm:inline">Move</span>
+      </button>
+      <button id="btn-full-map" class="bg-blue-600 hover:bg-blue-500 text-white text-xs px-3 py-1.5 rounded-lg font-bold shadow-md flex items-center space-x-1">
+        <i class="fa-solid fa-map"></i><span>Map</span>
+      </button>
+      <button id="btn-open-settings" class="bg-slate-800 hover:bg-slate-700 text-slate-200 p-1.5 rounded-lg border border-slate-700">
+        <i class="fa-solid fa-gear text-sm"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- EDIT LAYOUT BANNER -->
+  <div id="edit-layout-banner" class="absolute top-14 left-1/2 -translate-x-1/2 z-40 bg-amber-500 text-slate-950 font-bold text-xs px-4 py-1.5 rounded-full shadow-lg hidden flex items-center space-x-3 pointer-events-auto">
+    <span> Drag touch controls to reposition</span>
+    <button id="btn-reset-controls" class="bg-slate-900 text-white px-2 py-0.5 rounded text-[10px] uppercase">Reset</button>
+    <button id="btn-save-controls" class="bg-emerald-700 text-white px-2.5 py-0.5 rounded text-[10px] uppercase">Done</button>
+  </div>
+
+  <!-- CANVAS & CONTROLS -->
+  <div id="canvas-container" class="relative flex-1 w-full h-full overflow-hidden">
+    <canvas id="gameCanvas" class="w-full h-full"></canvas>
+
+    <div id="floating-controls-container" class="absolute inset-0 pointer-events-none z-30">
+      <div id="ctrl-buttons-wrapper" class="absolute flex space-x-3 pointer-events-auto cursor-grab" style="bottom: 24px; left: 24px;">
+        <button id="btn-steer-left" class="pedal w-16 h-16 bg-slate-900/90 border-2 border-blue-500 rounded-2xl flex items-center justify-center text-blue-400 text-2xl shadow-lg"><i class="fa-solid fa-caret-left"></i></button>
+        <button id="btn-steer-right" class="pedal w-16 h-16 bg-slate-900/90 border-2 border-blue-500 rounded-2xl flex items-center justify-center text-blue-400 text-2xl shadow-lg"><i class="fa-solid fa-caret-right"></i></button>
+      </div>
+
+      <div id="ctrl-pedals-wrapper" class="absolute flex space-x-3 pointer-events-auto cursor-grab" style="bottom: 20px; right: 24px;">
+        <div class="flex flex-col items-center">
+          <span class="text-[9px] font-bold text-rose-400 uppercase tracking-widest mb-1">Brake</span>
+          <button id="btn-pedal-brake" class="pedal w-14 h-24 bg-gradient-to-b from-rose-600 to-rose-800 border-2 border-rose-400 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-angles-down"></i></button>
+        </div>
+        <div class="flex flex-col items-center">
+          <span class="text-[9px] font-bold text-emerald-400 uppercase tracking-widest mb-1">Gas</span>
+          <button id="btn-pedal-gas" class="pedal w-14 h-28 bg-gradient-to-b from-emerald-500 to-emerald-700 border-2 border-emerald-300 rounded-2xl flex items-center justify-center text-white text-xl shadow-lg"><i class="fa-solid fa-angles-up"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <canvas id="menu-maze-background" aria-hidden="true"></canvas>
+
+  <!-- MODALS -->
+  <div id="modal-auth" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-4">
+      <h1 class="text-3xl font-black italic tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 neon-text">TURBO MAZE</h1>
+      
+      <div class="grid grid-cols-2 bg-slate-800 p-1 rounded-xl">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold bg-blue-600 text-white">Login</button>
+        <button id="tab-signup" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold text-slate-400">Sign Up</button>
+      </div>
+
+      <div class="space-y-3 pt-2">
+        <input type="text" id="auth-username" placeholder="Username" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500">
+        <input type="password" id="auth-password" placeholder="Password" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-4 py-2.5 text-white text-sm focus:outline-none focus:border-blue-500">
+        
+        <div id="auth-color-section" class="flex items-center justify-between bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 hidden">
+          <span class="text-xs text-slate-300 font-bold">Initial Car Paint:</span>
+          <input type="color" id="auth-color-picker" value="#3b82f6" class="w-8 h-8 rounded cursor-pointer bg-transparent border-none">
+        </div>
+
+        <button id="auth-btn-submit" onclick="submitAuth()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg text-sm">LOGIN</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-adjust-prompt" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-4">
+      <div class="w-12 h-12 bg-blue-500/20 border-2 border-blue-400 rounded-full flex items-center justify-center mx-auto text-blue-400 text-xl">
+        <i class="fa-solid fa-gamepad"></i>
+      </div>
+      <h2 class="text-xl font-bold text-white">Adjust Control Layout?</h2>
+      <p class="text-xs text-slate-400">Would you like to customize your touch control button positions for maximum comfort?</p>
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="skipControlAdjustment()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs">Skip</button>
+        <button onclick="startControlAdjustment()" class="py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs">Adjust Now</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-menu" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 space-y-4">
+      <div class="flex justify-between items-center bg-slate-800 p-3 rounded-xl border border-slate-700">
+        <div class="flex items-center space-x-3 cursor-pointer" onclick="openProfileModal()">
+          <div class="w-10 h-10 rounded-full bg-blue-600/30 border-2 border-blue-500 flex items-center justify-center text-blue-400 font-bold">
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div>
+            <div id="menu-player-name" class="font-bold text-sm text-white">Driver</div>
+            <div class="text-[10px] text-emerald-400 font-mono">View Driver Stats</div>
+          </div>
+        </div>
+        <div class="flex items-center space-x-1.5 bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700">
+          <i class="fa-solid fa-coins text-yellow-400 text-xs"></i>
+          <span id="menu-coins-val" class="font-mono font-bold text-yellow-400 text-xs">100</span>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <h1 class="text-3xl font-black italic tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-emerald-400 neon-text">TURBO MAZE</h1>
+      </div>
+
+      <div class="space-y-2.5">
+        <button onclick="openLevelsModal()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+          <i class="fa-solid fa-flag-checkered"></i><span>1300 Level Campaign</span>
+        </button>
+        <button onclick="openNightDriveLevelsModal()" class="w-full py-3 bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+          <i class="fa-solid fa-moon"></i><span>Night Drive Campaign (1300 Levels)</span>
+        </button>
+        <button onclick="openDailyChallengeMenu()" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+          <i class="fa-solid fa-calendar-day"></i><span>24-Hour Daily Challenge</span>
+        </button>
+        <button onclick="openMultiplayerSizeModal()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+          <i class="fa-solid fa-users"></i><span>Multiplayer Queue (1 Coin Entry)</span>
+        </button>
+        <button onclick="openGarageModal()" class="w-full py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg flex items-center justify-center space-x-2 text-sm">
+          <i class="fa-solid fa-warehouse text-yellow-300"></i><span>Garage</span>
+        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="openLeaderboardsModal()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 text-xs"><i class="fa-solid fa-trophy text-amber-400 mr-1"></i> Leaderboard</button>
+          <button onclick="openSettingsModal()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 text-xs"><i class="fa-solid fa-gear text-slate-400 mr-1"></i> Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-daily-menu" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-4">
+      <div class="w-12 h-12 bg-amber-500/20 border-2 border-amber-400 rounded-full flex items-center justify-center mx-auto text-amber-400 text-xl">
+        <i class="fa-solid fa-calendar-day"></i>
+      </div>
+      <h2 class="text-xl font-bold text-white">Daily Challenge Arena</h2>
+      <p class="text-xs text-slate-400">Compete on today's globally synced 50x50 procedural track! Every wall collision adds a +2s time penalty.</p>
+      <div class="space-y-2 pt-2">
+        <button onclick="startDailyChallenge()" class="w-full py-3 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-sm shadow-lg">Start Race</button>
+        <button onclick="openDailyLeaderboard()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs border border-slate-700">View Leaderboard</button>
+        <button onclick="closeModal('modal-daily-menu'); openModal('modal-menu');" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-xs font-bold rounded-xl">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-mp-size" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-4">
+      <h2 class="text-xl font-bold text-white">Select Multiplayer Grid</h2>
+
+      <div class="grid grid-cols-2 bg-slate-800 p-1 rounded-xl border border-slate-700">
+        <button id="mp-mode-normal-btn" type="button" onclick="setMultiplayerMazeMode(false)" class="py-2 rounded-lg text-xs font-bold bg-blue-600 text-white shadow">
+          <i class="fa-solid fa-sun mr-1"></i>Normal Maze
+        </button>
+        <button id="mp-mode-night-btn" type="button" onclick="setMultiplayerMazeMode(true)" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white">
+          <i class="fa-solid fa-moon mr-1"></i>Night Drive
+        </button>
+      </div>
+
+      <p id="mp-mode-desc" class="text-xs text-slate-400">Entry fee: 1 Coin (deducted upon race start). Doubled payout multipliers for every grid size!</p>
+      
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="joinMultiplayerWithGrid(25)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">25x25 (2x)</button>
+        <button onclick="joinMultiplayerWithGrid(50)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">50x50 (8x)</button>
+        <button onclick="joinMultiplayerWithGrid(75)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">75x75 (18x)</button>
+        <button onclick="joinMultiplayerWithGrid(100)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">100x100 (32x)</button>
+        <button onclick="joinMultiplayerWithGrid(150)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">150x150 (72x)</button>
+        <button onclick="joinMultiplayerWithGrid(200)" class="p-3 bg-slate-800 hover:bg-blue-600 rounded-xl font-bold text-xs">200x200 (128x)</button>
+      </div>
+
+      <button onclick="closeModal('modal-mp-size'); openModal('modal-menu');" class="w-full py-2 bg-slate-800 hover:bg-slate-700 text-xs font-bold rounded-xl">Back</button>
+    </div>
+  </div>
+
+  <div id="modal-waiting-room" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-4">
+      <div class="w-12 h-12 bg-indigo-500/20 border-2 border-indigo-400 rounded-full flex items-center justify-center mx-auto text-indigo-400 text-xl animate-spin">
+        <i class="fa-solid fa-spinner"></i>
+      </div>
+      <h2 class="text-xl font-bold text-white">Finding Racers...</h2>
+      <div>
+        <span id="waiting-mode-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-950 text-blue-300 border border-blue-500/40">
+          <i class="fa-solid fa-sun"></i><span>Standard Maze</span>
+        </span>
+      </div>
+      
+      <div class="text-[11px] text-slate-400 font-mono">
+        Race starting in <span id="waiting-countdown-val" class="text-amber-400 font-bold">10</span>s
+      </div>
+      
+      <div class="bg-slate-800 p-3 rounded-xl border border-slate-700 max-h-40 overflow-y-auto">
+        <div class="text-[10px] text-slate-400 font-bold uppercase mb-2">Connected Drivers (<span id="waiting-count">1</span>/20)</div>
+        <div id="waiting-players-list" class="space-y-1 text-xs text-emerald-400 font-mono"></div>
+      </div>
+
+      <button onclick="cancelMultiplayerQueue()" class="w-full py-2.5 bg-rose-600 hover:bg-rose-500 text-white font-bold rounded-xl text-xs">Leave Queue</button>
+    </div>
+  </div>
+
+  <div id="modal-profile" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-user-shield text-blue-400"></i> Driver Profile</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-profile"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-3">
+        <div class="bg-slate-800 p-4 rounded-xl border border-slate-700 flex items-center space-x-4">
+          <div id="profile-avatar-box" class="w-14 h-14 rounded-2xl bg-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg">🚗</div>
+          <div>
+            <div id="profile-username" class="text-base font-black text-white">Driver</div>
+            <div class="text-xs text-yellow-400 font-mono mt-0.5"><i class="fa-solid fa-coins mr-1"></i> <span id="profile-coins">100</span> Coins</div>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 text-center">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Campaign Cleared</div>
+            <div id="profile-cleared-count" class="text-xl font-mono font-bold text-emerald-400 mt-1">0 / 2600</div>
+          </div>
+          <div class="bg-slate-800/80 p-3 rounded-xl border border-slate-700 text-center">
+            <div class="text-[10px] text-slate-400 uppercase font-bold">Lifetime Earnings</div>
+            <div id="profile-total-wealth" class="text-xl font-mono font-bold text-yellow-400 mt-1">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-levels" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-layer-group text-blue-400"></i> Campaign (1300 Levels)</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-levels"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="levels-container" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="modal-night-levels" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full bg-slate-900 border border-purple-500/50 rounded-2xl shadow-2xl p-5 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-moon text-purple-400"></i> Night Drive Campaign (1300 Levels)</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-night-levels"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="night-levels-container" class="space-y-2.5 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="modal-garage" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-4 max-h-[90vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-warehouse text-blue-400"></i> Garage</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-garage"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div id="garage-stats-container" class="space-y-3 overflow-y-auto pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <div id="modal-settings" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-sliders text-blue-400"></i> Settings</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-settings"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="bg-slate-800 px-4 py-3 rounded-xl border border-slate-700 space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-slate-300 font-bold">Touch Control Layout</span>
+            <button onclick="startControlAdjustment()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs">Reposition</button>
+          </div>
+          <div class="text-[10px] text-slate-400">Adjust the screen placement of steering and pedal controls.</div>
+        </div>
+
+        <div>
+          <label class="block text-xs uppercase text-slate-400 font-bold mb-2">Audio Preferences</label>
+          <div class="space-y-3 bg-slate-800 p-3 rounded-xl border border-slate-700">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-white">Background Music (BGM)</span>
+              <input type="checkbox" id="setting-bgm-toggle" checked class="w-4 h-4 text-blue-600 rounded">
+            </div>
+            <input type="range" id="setting-bgm-vol" min="0" max="1" step="0.1" value="0.8" class="w-full">
+            <div class="flex justify-between items-center pt-2">
+              <span class="text-xs font-bold text-white">Sound Effects (SFX)</span>
+              <input type="checkbox" id="setting-sfx-toggle" checked class="w-4 h-4 text-blue-600 rounded">
+            </div>
+            <input type="range" id="setting-sfx-vol" min="0" max="1" step="0.1" value="1.0" class="w-full">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-leaderboards" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-3 max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-trophy text-amber-400"></i> Top 100 Leaderboards</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-leaderboards"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+
+      <div class="bg-gradient-to-r from-amber-900/40 to-yellow-900/40 border border-amber-500/40 p-3 rounded-xl flex justify-between items-center">
+        <div>
+          <div class="text-[10px] uppercase font-bold text-amber-400">Daily Challenge • Weekly Levels</div>
+          <div id="weekly-timer-val" class="text-xs font-mono font-bold text-white mt-0.5">Auto Payout Active</div>
+        </div>
+        <button onclick="openRewardTiersModal()" class="bg-amber-600 hover:bg-amber-500 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow">Reward Tiers</button>
+      </div>
+
+      <div>
+        <label class="block text-[10px] uppercase text-slate-400 font-bold mb-1">Select Track / Leaderboard (Top 100)</label>
+        <select id="lb-level-select" onchange="fetchLeaderboard(this.value)" class="w-full bg-slate-800 border border-slate-700 rounded-xl px-3 py-2 text-white text-xs font-bold focus:outline-none focus:border-blue-500"></select>
+      </div>
+
+      <div id="lb-user-summary" class="bg-cyan-950/50 border border-cyan-500/50 rounded-xl p-2.5 hidden"></div>
+
+      <div id="lb-list-container" class="space-y-2 overflow-y-auto flex-1 pr-1"></div>
+    </div>
+  </div>
+
+  <div id="modal-reward-tiers" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-5 space-y-4 max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+        <h2 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-award text-yellow-400"></i> Top 100 Reward Tiers (Daily & Weekly)</h2>
+        <button class="btn-close-modal text-slate-400 hover:text-white p-1" data-close-modal="modal-reward-tiers"><i class="fa-solid fa-xmark text-lg"></i></button>
+      </div>
+      <div class="space-y-1.5 text-xs overflow-y-auto pr-1">
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-amber-400">Rank #1</span>
+          <span class="font-mono text-yellow-400 font-bold">100 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-200">Rank #2 - #10</span>
+          <span class="font-mono text-yellow-400 font-bold">50 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-200">Rank #11 - #20</span>
+          <span class="font-mono text-yellow-400 font-bold">45 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-300">Rank #21 - #30</span>
+          <span class="font-mono text-yellow-400 font-bold">30 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-300">Rank #31 - #40</span>
+          <span class="font-mono text-yellow-400 font-bold">25 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-300">Rank #41 - #50</span>
+          <span class="font-mono text-yellow-400 font-bold">20 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-400">Rank #51 - #60</span>
+          <span class="font-mono text-yellow-400 font-bold">15 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-400">Rank #61 - #70</span>
+          <span class="font-mono text-yellow-400 font-bold">12 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-400">Rank #71 - #80</span>
+          <span class="font-mono text-yellow-400 font-bold">10 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-400">Rank #81 - #90</span>
+          <span class="font-mono text-yellow-400 font-bold">8 Coins</span>
+        </div>
+        <div class="bg-slate-800 p-2 rounded-xl border border-slate-700 flex justify-between items-center">
+          <span class="font-bold text-slate-400">Rank #91 - #100</span>
+          <span class="font-mono text-yellow-400 font-bold">5 Coins</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-full-map" class="fixed inset-0 z-40 bg-slate-950/95 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
+    <div class="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl p-4 flex flex-col h-[88vh]">
+      <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-2">
+        <div>
+          <span id="full-map-title" class="font-bold text-white text-sm">Full Maze View</span>
+          <span class="text-[10px] text-slate-400 ml-2">(1-Finger Drag to Pan • 2-Finger Pinch to Zoom)</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <button onclick="resetFullMapTransform(); renderFullMazeMap();" class="bg-blue-600 hover:bg-blue-500 text-white px-2.5 py-1 rounded-lg text-xs font-bold">Reset View</button>
+          <button onclick="closeModal('modal-full-map')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg text-xs font-bold border border-slate-700">Close</button>
+        </div>
+      </div>
+      <div class="flex items-center space-x-4 text-[10px] text-slate-300 pb-2">
+        <span><span class="inline-block w-2.5 h-2.5 bg-blue-400 rounded-sm mr-1"></span>Start</span>
+        <span><span class="inline-block w-2.5 h-2.5 bg-amber-500 rounded-sm mr-1"></span>Finish</span>
+        <span><span class="inline-block w-2.5 h-2.5 bg-sky-400 rounded-sm mr-1"></span>Trail</span>
+        <span><span class="inline-block w-2.5 h-2.5 bg-sky-400 rounded-full mr-1"></span>You</span>
+      </div>
+      <div class="flex-1 w-full h-full flex items-center justify-center bg-slate-950 rounded-xl overflow-hidden p-2">
+        <canvas id="fullMapCanvas" class="w-full h-full cursor-grab"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-pause" class="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md hidden flex items-center justify-center p-4">
+    <div class="max-w-sm w-full bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl p-6 text-center space-y-3">
+      <h2 id="pause-modal-title" class="text-2xl font-black text-white">GAME PAUSED</h2>
+      <p id="pause-modal-subtitle" class="text-[11px] text-amber-400 font-semibold hidden"></p>
+      <div class="space-y-2 pt-2">
+        <button onclick="togglePause()" class="w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-sm">Resume</button>
+        <button onclick="openGarageModal()" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5"><i class="fa-solid fa-warehouse"></i><span>Garage</span></button>
+        <button onclick="document.getElementById('modal-pause').classList.add('hidden'); startControlAdjustment();" class="w-full py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl text-xs flex items-center justify-center space-x-1.5"><i class="fa-solid fa-up-down-left-right"></i><span>Reposition Touch Controls</span></button>
+        <button onclick="openSettingsModal()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 text-xs">Settings</button>
+        <button id="btn-pause-restart" onclick="restartCurrentLevel()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 text-xs">Restart Level</button>
+        <button id="btn-pause-main-menu" onclick="returnToMenuFromPause()" class="w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl border border-slate-700 text-xs">Main Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-countdown" class="fixed inset-0 z-50 hidden flex flex-col items-center justify-center space-y-3 px-6 text-center pointer-events-none" style="background: rgba(3, 8, 18, 0.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);">
+    <div id="countdown-number" style="display: inline-flex; align-items: center; justify-content: center; min-width: 140px; min-height: 96px; padding: 0 18px; font-size: 76px; line-height: 1.02; font-weight: 900; font-style: italic; letter-spacing: 0.03em; background-image: linear-gradient(180deg, #ffd84d 0%, #c89b24 47%, #58667a 53%, #9aa9bd 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.85)); white-space: nowrap;">3</div>
+    <p id="countdown-tip-text" class="max-w-md text-xs sm:text-sm font-medium text-slate-200/95 leading-relaxed" style="text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);">Use Pause if you need time to check the map or adjust your setup.</p>
+  </div>
+
+  <div id="modal-victory" class="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-lg hidden flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-slate-900 border border-emerald-500/50 rounded-2xl shadow-2xl p-5 text-center space-y-4">
+      <h2 class="text-2xl font-black text-white">MAZE CONQUERED!</h2>
+      <div class="bg-slate-800/80 rounded-xl p-3.5 border border-slate-700 space-y-1">
+        <div class="text-[10px] text-slate-400 font-bold uppercase">Time Recorded</div>
+        <div id="victory-final-time" class="text-2xl font-mono font-bold text-amber-400">00:45.420</div>
+        <div id="victory-daily-penalty-box" class="text-[11px] text-slate-300 space-y-0.5 pt-1 hidden"></div>
+        <div id="victory-rank-display" class="text-xs font-mono text-blue-400">Rank #1 (World Record)</div>
+        <div id="victory-coin-payout" class="text-xs font-bold text-yellow-400 mt-1">+10 Coins Earned!</div>
+      </div>
+      <div id="victory-mp-standings" class="bg-slate-800/80 rounded-xl p-3 border border-slate-700 text-left max-h-36 overflow-y-auto hidden"></div>
+      <div class="grid grid-cols-3 gap-2">
+        <button onclick="returnToMenuFromVictory()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs">Home</button>
+        <button onclick="restartCurrentLevel()" class="py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-xl text-xs">Retry</button>
+        <button onclick="playNextLevel()" class="py-2.5 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-xl text-xs">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.4/socket.io.min.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('click', (event) => {
+      const btn = event.target.closest('[data-close-modal]');
+      if (btn && typeof closeModal === 'function') {
+        closeModal(btn.getAttribute('data-close-modal'));
+      }
+    });
+  </script>
+</body>
+</html>
